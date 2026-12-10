@@ -1,0 +1,10 @@
+# 개인정보가 담긴 원본 서류는 절대 올리지 않음 (e-ticket, 예약 확인서, 여권 사본 등)
+*.pdf
+*.PDF
+private/
+원본/
+
+# 기타
+.claude/
+.DS_Store
+Thumbs.db

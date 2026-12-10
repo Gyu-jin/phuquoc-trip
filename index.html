@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0e7c86">
+  <title>설아와 가을이 푸꾸옥 여행</title>
+  <meta property="og:title" content="설아와 가을이 푸꾸옥 여행">
+  <meta property="og:description" content="우리 가족 여행 일정표">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="hero-eyebrow" id="hero-sub"></p>
+    <h1 id="hero-title"></h1>
+    <p class="hero-dates" id="hero-dates"></p>
+    <div class="hero-badges">
+      <span class="badge badge-strong" id="hero-dday"></span>
+      <span class="badge" id="hero-nights"></span>
+      <span class="badge" id="hero-people"></span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="바로가기">
+    <a href="#flights">✈️ 항공</a>
+    <a href="#stays">🏨 숙소</a>
+    <a href="#schedule">🗓️ 일정</a>
+    <a href="#costs">💰 금액</a>
+  </nav>
+
+  <main>
+    <section id="flights">
+      <h2>항공</h2>
+      <div id="flight-list"></div>
+    </section>
+
+    <section id="stays">
+      <h2>숙소</h2>
+      <div id="stay-list"></div>
+    </section>
+
+    <section id="schedule">
+      <h2>일정</h2>
+      <div class="day-chips" id="day-chips"></div>
+      <div id="day-list"></div>
+    </section>
+
+    <section id="costs">
+      <h2>예약 금액</h2>
+      <div id="cost-box"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>즐거운 여행 되세요 🌴</p>
+    <p class="muted">시각은 모두 현지 시각 기준 · 항공 일정은 출발 3일 전 재확인</p>
+  </footer>
+
+  <script src="data/trip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
