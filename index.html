@@ -32,7 +32,10 @@
     <a href="#flights">✈️ 항공</a>
     <a href="#stays">🏨 숙소</a>
     <a href="#schedule">🗓️ 일정</a>
+    <a href="#bookings">✅ 예약</a>
     <a href="#costs">💰 금액</a>
+    <a href="#packing">🧳 준비물</a>
+    <a href="#contacts">🚨 비상</a>
   </nav>
 
   <main>
@@ -52,9 +55,26 @@
       <div id="day-list"></div>
     </section>
 
+    <section id="bookings">
+      <h2>예약 체크리스트</h2>
+      <div id="booking-box"></div>
+    </section>
+
     <section id="costs">
       <h2>예약 금액</h2>
       <div id="cost-box"></div>
+    </section>
+
+    <section id="packing">
+      <div class="sec-head"><h2>준비물</h2><button type="button" class="text-btn" id="pack-reset">체크 초기화</button></div>
+      <p class="sec-note" id="pack-progress"></p>
+      <div id="pack-list"></div>
+    </section>
+
+    <section id="contacts">
+      <h2>비상 연락처</h2>
+      <p class="sec-note">번호를 누르면 바로 전화가 걸려요 · 한국 휴대폰 로밍이면 국가번호 그대로 누르면 됩니다</p>
+      <div id="contact-list"></div>
     </section>
   </main>
 
