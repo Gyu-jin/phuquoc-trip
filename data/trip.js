@@ -26,6 +26,7 @@ window.TRIP = {
       label: "가는 편",
       airline: "제주항공",
       flightNo: "7C2315",
+      pnr: "NKH4**", // 항공사 예약번호 (공개 사이트라 뒤 2자리 가림, 전체는 이티켓 참고)
       from: { code: "ICN", city: "인천", terminal: "제1터미널", date: "2027-02-03", time: "18:00" },
       to:   { code: "PQC", city: "푸꾸옥", terminal: "", date: "2027-02-03", time: "22:15" },
       duration: "6시간 15분",
@@ -36,6 +37,7 @@ window.TRIP = {
       label: "오는 편",
       airline: "썬 푸꾸옥 항공",
       flightNo: "9G456",
+      pnr: "FD96**", // 항공사 예약번호 (공개 사이트라 뒤 2자리 가림, 전체는 이티켓 참고)
       from: { code: "PQC", city: "푸꾸옥", terminal: "", date: "2027-02-07", time: "21:40" },
       to:   { code: "ICN", city: "인천", terminal: "제1터미널", date: "2027-02-08", time: "04:55" },
       duration: "5시간 15분",
