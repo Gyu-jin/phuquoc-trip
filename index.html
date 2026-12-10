@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="theme-color" content="#0e7c86">
+  <meta name="theme-color" content="#aee4fb">
   <title>설아와 가을이 푸꾸옥 여행</title>
   <meta property="og:title" content="설아와 가을이 푸꾸옥 여행">
   <meta property="og:description" content="우리 가족 여행 일정표">
@@ -12,16 +12,17 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
+  <header class="hero" id="hero">
     <p class="hero-eyebrow" id="hero-sub"></p>
     <h1 id="hero-title"></h1>
     <p class="hero-dates" id="hero-dates"></p>
-    <div class="hero-badges">
-      <span class="badge badge-strong" id="hero-dday"></span>
-      <span class="badge" id="hero-nights"></span>
-      <span class="badge" id="hero-people"></span>
-    </div>
   </header>
+
+  <div class="summary">
+    <div><span id="sum-dday-label">출발까지</span><b id="sum-dday"></b></div>
+    <div><span>여행 기간</span><b id="sum-days"></b></div>
+    <div><span>인원</span><b id="sum-people"></b></div>
+  </div>
 
   <nav class="tabs" aria-label="바로가기">
     <a href="#flights">✈️ 항공</a>
@@ -42,7 +43,7 @@
     </section>
 
     <section id="schedule">
-      <h2>일정</h2>
+      <div class="sec-head"><h2>일정</h2><button type="button" class="text-btn" id="toggle-all"></button></div>
       <div class="day-chips" id="day-chips"></div>
       <div id="day-list"></div>
     </section>

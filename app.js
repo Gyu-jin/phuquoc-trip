@@ -41,17 +41,24 @@
   $("hero-sub").textContent = T.subtitle || "";
   $("hero-dates").textContent = fmtDate(T.startDate) + " ~ " + fmtDate(T.endDate);
 
-  var until = daysBetween(today, start);
-  var dday;
-  if (until > 0) dday = "D-" + until;
-  else if (today <= end) dday = "여행 " + (daysBetween(start, today) + 1) + "일차 🎉";
-  else dday = "다녀왔어요 💙";
-  $("hero-dday").textContent = dday;
+  var hero = $("hero");
+  var banner = T.bannerImage || "images/banner.svg";
+  hero.style.backgroundImage = 'url("' + encodeURI(banner) + '")';
+  if (!/.svg$/i.test(banner)) hero.className += " photo";
 
-  var total = daysBetween(start, end) + 1;
-  $("hero-nights").textContent = total + "일 일정";
-  $("hero-people").textContent = T.travelers ? T.travelers + "명" : "";
-  if (!T.travelers) $("hero-people").style.display = "none";
+  var until = daysBetween(today, start);
+  var inTrip = until <= 0 && today <= end;
+  if (until > 0) {
+    $("sum-dday").textContent = "D-" + until;
+  } else if (inTrip) {
+    $("sum-dday-label").textContent = "여행 중";
+    $("sum-dday").textContent = (daysBetween(start, today) + 1) + "일차";
+  } else {
+    $("sum-dday-label").textContent = "여행";
+    $("sum-dday").textContent = "완료 💙";
+  }
+  $("sum-days").textContent = (daysBetween(start, end) + 1) + "일";
+  $("sum-people").textContent = T.travelers ? T.travelers + "명" : "-";
 
   /* ---------- 항공 ---------- */
   function endHtml(e) {
@@ -64,12 +71,12 @@
   }
 
   var flights = T.flights || [];
-  $("flight-list").innerHTML = flights.length ? flights.map(function (f) {
+  $("flight-list").innerHTML = flights.length ? flights.map(function (f, fi) {
     var facts = [];
     if (f.from.terminal) facts.push("출발 " + f.from.terminal);
     if (f.to.terminal) facts.push("도착 " + f.to.terminal);
     if (f.baggage) facts.push(f.baggage);
-    return '<article class="card">' +
+    return '<article class="card flight' + (fi % 2 ? " back" : "") + '">' +
       '<div class="flight-head"><span class="pill">' + esc(f.label) + "</span>" +
       '<span class="flight-name">' + esc(f.airline) + " " + esc(f.flightNo) + "</span></div>" +
       '<div class="route">' + endHtml(f.from) +
@@ -112,6 +119,8 @@
 
   $("day-list").innerHTML = days.length ? days.map(function (d, i) {
     var items = d.items || [];
+    var isToday = d.date === todayKey;
+    var open = inTrip ? isToday : true; // 여행 중에는 오늘 일정만 펼침
     var body = items.length
       ? '<ol class="timeline">' + items.map(function (it) {
           var map = safeUrl(it.map);
@@ -124,12 +133,36 @@
             "</div></li>";
         }).join("") + "</ol>"
       : '<p class="day-empty">일정 준비 중이에요 ✏️</p>';
-    return '<article class="card day' + (d.date === todayKey ? " today" : "") + '" id="day-' + (i + 1) + '">' +
-      '<div class="day-head"><span class="day-no">' + (i + 1) + "일차</span>" +
-      '<span class="day-date">' + esc(fmtDate(d.date)) + "</span>" +
-      (d.title ? '<span class="day-title">' + esc(d.title) + "</span>" : "") +
-      "</div>" + body + "</article>";
+    var sub = [d.title, items.length ? "일정 " + items.length + "개" : "준비 중"].filter(Boolean).join(" · ");
+    return '<details class="card day' + (isToday ? " today" : "") + '" id="day-' + (i + 1) + '"' + (open ? " open" : "") + ">" +
+      '<summary><span class="day-no">DAY<b>' + (i + 1) + "</b></span>" +
+      '<span class="day-info"><span class="day-date">' + esc(fmtDate(d.date)) + "</span><br>" +
+      '<span class="day-title">' + esc(sub) + "</span></span>" +
+      '<span class="chev" aria-hidden="true"></span></summary>' +
+      '<div class="day-body">' + body + "</div></details>";
   }).join("") : '<div class="empty">일정 준비 중</div>';
+
+  // 접기 / 펼치기
+  var dayEls = [].slice.call(document.querySelectorAll("details.day"));
+  var toggleBtn = $("toggle-all");
+  function anyOpen() { return dayEls.some(function (el) { return el.open; }); }
+  function syncBtn() { toggleBtn.textContent = anyOpen() ? "모두 접기" : "모두 펼치기"; }
+  toggleBtn.addEventListener("click", function () {
+    var next = !anyOpen();
+    dayEls.forEach(function (el) { el.open = next; });
+    syncBtn();
+  });
+  dayEls.forEach(function (el) { el.addEventListener("toggle", syncBtn); });
+  if (!dayEls.length) toggleBtn.style.display = "none";
+  syncBtn();
+
+  // 날짜 칩을 누르면 해당 날짜를 펼치고 이동
+  [].forEach.call(document.querySelectorAll("#day-chips .chip"), function (chip) {
+    chip.addEventListener("click", function () {
+      var el = document.querySelector(chip.getAttribute("href"));
+      if (el) el.open = true;
+    });
+  });
 
   /* ---------- 금액 ---------- */
   var costs = T.costs || [];

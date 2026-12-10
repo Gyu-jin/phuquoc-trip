@@ -14,6 +14,10 @@ window.TRIP = {
   endDate: "2027-02-08",
   travelers: 5, // 인원 (명)
 
+  // 메인 배너 이미지. 가족 사진으로 바꾸려면 images 폴더에 사진을 넣고
+  // 아래를 "images/사진이름.jpg" 로 바꾸세요. (가로로 긴 사진 추천)
+  bannerImage: "images/banner.svg",
+
   /* ---------- 항공 ---------- */
   flights: [
     {
