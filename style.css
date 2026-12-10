@@ -467,3 +467,7 @@ h3 .src { margin-left: auto; }
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
+.stay-photo { margin: 0 0 14px; }
+.stay-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; background: var(--brand-soft); }
+.stay-photo figcaption { margin-top: 4px; font-size: 11px; color: var(--muted); text-align: right; }
