@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="theme-color" content="#aee4fb">
+  <meta name="theme-color" content="#1e88d8">
   <title>설아와 가을이 푸꾸옥 여행</title>
   <meta property="og:title" content="설아와 가을이 푸꾸옥 여행">
   <meta property="og:description" content="우리 가족 여행 일정표">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
-  <link rel="stylesheet" href="style.css">
+  <script>
+    // 수정한 내용이 바로 보이도록, 파일을 캐시하지 않고 매번 새로 받습니다.
+    var V = Date.now();
+    document.write('<link rel="stylesheet" href="style.css?v=' + V + '">');
+  </script>
 </head>
 <body>
   <header class="hero" id="hero">
@@ -57,9 +61,12 @@
   <footer>
     <p>즐거운 여행 되세요 🌴</p>
     <p class="muted">시각은 모두 현지 시각 기준 · 항공 일정은 출발 3일 전 재확인</p>
+    <p class="muted" id="credit"></p>
   </footer>
 
-  <script src="data/trip.js"></script>
-  <script src="app.js"></script>
+  <script>
+    document.write('<script src="data/trip.js?v=' + V + '"><\/script>');
+    document.write('<script src="app.js?v=' + V + '"><\/script>');
+  </script>
 </body>
 </html>

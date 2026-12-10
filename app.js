@@ -42,9 +42,11 @@
   $("hero-dates").textContent = fmtDate(T.startDate) + " ~ " + fmtDate(T.endDate);
 
   var hero = $("hero");
-  var banner = T.bannerImage || "images/banner.svg";
+  var banner = T.bannerImage || "images/banner.jpg";
   hero.style.backgroundImage = 'url("' + encodeURI(banner) + '")';
   if (!/.svg$/i.test(banner)) hero.className += " photo";
+
+  $("credit").textContent = T.bannerCredit || "";
 
   var until = daysBetween(today, start);
   var inTrip = until <= 0 && today <= end;

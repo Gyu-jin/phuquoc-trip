@@ -16,7 +16,8 @@ window.TRIP = {
 
   // 메인 배너 이미지. 가족 사진으로 바꾸려면 images 폴더에 사진을 넣고
   // 아래를 "images/사진이름.jpg" 로 바꾸세요. (가로로 긴 사진 추천)
-  bannerImage: "images/banner.svg",
+  bannerImage: "images/banner.jpg",
+  bannerCredit: "배너 사진: 푸꾸옥 사오 비치 © Trantuonglam / Wikimedia Commons (CC BY-SA 4.0)", // 내 사진으로 바꾸면 "" 로 비우세요
 
   /* ---------- 항공 ---------- */
   flights: [
