@@ -4,7 +4,7 @@
 
 ## 일정·금액 수정하는 법
 
-1. `data/trip.js` 파일을 열어 내용을 고칩니다. (숙소 `stays`, 날짜별 일정 `days`, 금액 `costs`, 준비물 `packing`, 비상 연락처 `contacts`)
+1. `data/trip.js` 파일을 열어 내용을 고칩니다. (숙소 `stays`, 날짜별 일정 `days`, 예약 체크리스트 `bookings`, 금액 `costs`, 준비물 `packing`, 비상 연락처 `contacts`)
 2. 터미널에서 아래 명령을 실행합니다.
 
 ```bash
