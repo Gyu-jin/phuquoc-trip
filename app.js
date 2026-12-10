@@ -234,4 +234,73 @@
           }).join("") + "</div>";
       }).join("") + "</div>";
   }
+
+  /* ---------- 준비물 ---------- */
+  var packing = T.packing || [];
+  var PACK_KEY = "pq-packing-" + T.startDate;
+  var checked = {};
+  try { checked = JSON.parse(localStorage.getItem(PACK_KEY) || "{}") || {}; } catch (e) { checked = {}; }
+  function saveChecked() { try { localStorage.setItem(PACK_KEY, JSON.stringify(checked)); } catch (e) {} }
+
+  function packItem(it) { return typeof it === "string" ? { name: it } : it; }
+
+  $("pack-list").innerHTML = packing.length ? packing.map(function (g) {
+    return '<div class="card pack-group"><h3>' + esc(g.icon || "") + " " + esc(g.group) + "</h3>" +
+      '<ul class="pack">' + (g.items || []).map(function (raw) {
+        var it = packItem(raw);
+        var key = g.group + "/" + it.name;
+        return '<li><label><input type="checkbox" data-key="' + esc(key) + '"' + (checked[key] ? " checked" : "") + ">" +
+          '<span class="pack-text"><span class="pack-name">' + esc(it.name) + "</span>" +
+          (it.tip ? '<span class="pack-tip">' + esc(it.tip) + "</span>" : "") +
+          "</span></label></li>";
+      }).join("") + "</ul></div>";
+  }).join("") : '<div class="empty">준비물 목록 준비 중</div>';
+
+  var boxes = [].slice.call(document.querySelectorAll("#pack-list input[type=checkbox]"));
+  function syncPack() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    $("pack-progress").textContent = boxes.length
+      ? "챙긴 것 " + done + " / " + boxes.length + (done === boxes.length ? " · 짐 싸기 끝! 🎉" : "") + " · 체크는 이 기기에만 저장돼요"
+      : "";
+    $("pack-reset").style.display = done ? "" : "none";
+  }
+  boxes.forEach(function (b) {
+    b.addEventListener("change", function () {
+      if (b.checked) checked[b.getAttribute("data-key")] = 1;
+      else delete checked[b.getAttribute("data-key")];
+      saveChecked();
+      syncPack();
+    });
+  });
+  $("pack-reset").addEventListener("click", function () {
+    checked = {};
+    saveChecked();
+    boxes.forEach(function (b) { b.checked = false; });
+    syncPack();
+  });
+  syncPack();
+
+  /* ---------- 비상 연락처 ---------- */
+  var contacts = T.contacts || [];
+  function telHref(t) { return "tel:" + String(t).replace(/[^\d+]/g, ""); }
+  function srcLink(u) {
+    u = safeUrl(u);
+    return u ? '<a class="src" href="' + esc(u) + '" target="_blank" rel="noopener">출처</a>' : "";
+  }
+  $("contact-list").innerHTML = contacts.length ? contacts.map(function (g) {
+    return '<div class="card contact-group"><h3>' + esc(g.icon || "") + " " + esc(g.group) + srcLink(g.source) + "</h3>" +
+      (g.note ? '<p class="contact-note">' + esc(g.note) + "</p>" : "") +
+      (g.items || []).map(function (c) {
+        var map = safeUrl(c.map);
+        return '<div class="contact">' +
+          '<div class="contact-info"><div class="contact-name">' + esc(c.name) +
+          (c.unverified ? '<span class="tag plan">확인 필요</span>' : "") + "</div>" +
+          (c.tip ? '<div class="contact-tip">' + esc(c.tip) + "</div>" : "") +
+          '<div class="contact-links">' +
+          (map ? '<a href="' + esc(map) + '" target="_blank" rel="noopener">📍 지도</a>' : "") +
+          srcLink(c.source) + "</div></div>" +
+          '<a class="call" href="' + esc(telHref(c.tel)) + '">📞 ' + esc(c.tel) + "</a>" +
+          "</div>";
+      }).join("") + "</div>";
+  }).join("") : '<div class="empty">연락처 준비 중</div>';
 })();
