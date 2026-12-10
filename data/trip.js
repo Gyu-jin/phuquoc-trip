@@ -146,9 +146,9 @@ window.TRIP = {
      ※ 아래 마감일은 Claude가 임의로 정한 추정치입니다. 실제 계획에 맞게 고치세요. */
   bookings: [
     { name: "항공권 (왕복)", status: "결제완료", deadline: "", note: "제주항공 · 썬 푸꾸옥 항공" },
-    { name: "숙소", status: "미예약", deadline: "2026-12-31", note: "2/3 ~ 2/7, 4박" },
+    { name: "숙소", status: "결제완료", deadline: "", note: "뉴월드 푸꾸옥 리조트 · 2/3 ~ 2/7, 4박" },
     { name: "공항 픽업", status: "미예약", deadline: "2027-01-20", note: "2/3 밤 22:15 도착 · 5인 + 짐" },
-    { name: "투어", status: "미예약", deadline: "2027-01-20", note: "2~4일차 일정 정한 뒤 예약" },
+    { name: "투어", status: "미예약", deadline: "2027-01-20", note: "케이블카·사파리 날짜 확정 후 예약 (2/5, 2/6 추천안)" },
     { name: "eSIM / 유심", status: "미예약", deadline: "2027-01-31", note: "" },
     { name: "여행자보험", status: "미예약", deadline: "2027-02-02", note: "출발 전날까지 가입" },
   ],
