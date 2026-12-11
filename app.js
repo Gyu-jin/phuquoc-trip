@@ -96,7 +96,10 @@
   $("stay-list").innerHTML = stays.length ? stays.map(function (s) {
     var nights = daysBetween(parseDate(s.checkIn), parseDate(s.checkOut));
     var map = safeUrl(s.map);
+    var img = /^(https?:\/\/|images\/)/i.test(s.image || "") ? s.image : "";
     return '<article class="card">' +
+      (img ? '<figure class="stay-photo"><img src="' + esc(img) + '" alt="' + esc(s.name) + '" loading="lazy" onerror="this.parentNode.style.display=\'none\'">' +
+        (s.imageCredit ? "<figcaption>" + esc(s.imageCredit) + "</figcaption>" : "") + "</figure>" : "") +
       '<div class="stay-name">' + esc(s.name) + "</div>" +
       '<div class="stay-dates">' +
       "<div><span>체크인</span><b>" + esc(fmtDate(s.checkIn)) + "</b></div>" +
