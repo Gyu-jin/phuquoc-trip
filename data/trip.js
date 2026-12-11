@@ -87,7 +87,7 @@ window.TRIP = {
         { time: "12:00", type: "food", title: "점심 (리조트 또는 근처)" },
         { time: "13:00", type: "etc", title: "낮잠 · 휴식", note: "설아 낮잠 시간" },
         { time: "16:30", type: "move", title: "즈엉동 야시장으로 이동", note: "차로 약 30~40분 (추측) · 그랩 7인승" },
-        { time: "17:30", type: "food", title: "즈엉동 야시장 구경 · 저녁", note: "해산물·길거리 음식 · 사람 많으니 유모차보다 아기띠 추천 (추천안)", map: "https://maps.google.com/?q=Phu+Quoc+Night+Market" },
+        { time: "17:30", type: "food", title: "즈엉동 야시장 구경 · 저녁", note: "⚠ 야시장 이전 논의 중이라 운영 여부 확인 필요 · 대안: 즈엉동 식당 또는 선셋타운 VuiFest 야시장 (아래 맛집 목록 참고) · 사람 많으니 유모차보다 아기띠 추천", map: "https://maps.google.com/?q=Phu+Quoc+Night+Market" },
         { time: "19:30", type: "move", title: "리조트 복귀", note: "약 30~40분 (추측)" },
       ],
     },
@@ -290,6 +290,111 @@ window.TRIP = {
           source: "https://www.vietnamtourism.com/en/health/phu-quoc",
           unverified: true,
         },
+      ],
+    },
+  ],
+  /* ---------- 뗏(설) 안내 ----------
+     우리 여행 기간이 베트남 설 연휴(뗏)와 겹칩니다. 확인일: 2026-12-11.
+     level: "warn"(주의) | "info"(참고) · guess: true 면 "추측" 표시 */
+  tetCheckedOn: "2026-12-11",
+  tet: [
+    { date: "", title: "공식 연휴 2/4(목) ~ 2/10(수), 설날은 2/6(토)", note: "섣달그믐(뗏 전날 밤)은 2/5(금). 우리 일정 전체가 연휴 한가운데예요.", level: "info", source: "https://e.vnexpress.net/news/news/vietnam-picks-7-day-tet-break-for-2027-over-10-day-option-5127825.html" },
+    { date: "2027-02-04", title: "연휴 첫날: 로컬 가게가 하나둘 일찍 닫기 시작", note: "가족 식당·작은 가게는 며칠 일찍 닫는 곳이 많아요. 로컬 식당·야시장은 이날이 그나마 가장 무난해요.", level: "info", source: "https://junglebosstours.com/explorer/tourism-blog/vietnam-tet-2027" },
+    { date: "2027-02-05", title: "그믐날: 저녁부터 로컬 식당 대부분 문 닫음 · 밤엔 차 잡기 어려움", note: "빈원더스·사파리·그랜드월드는 대형 관광지라 영업할 가능성이 높지만 뗏 운영시간은 아직 미공개. 자정 불꽃놀이로 붐비니 왕복 차량 대절하고 너무 늦지 않게 복귀 추천.", level: "warn", guess: true, source: "https://junglebosstours.com/explorer/tourism-blog/vietnam-tet-2027" },
+    { date: "2027-02-06", title: "설날 당일: 작은 식당·로컬 카페 대부분 휴무 (설 1~3일)", note: "선셋타운·리조트·호텔 식당·체인점은 영업. 이날 식사는 선셋타운이나 리조트 안에서 해결하는 게 안전해요.", level: "warn", source: "https://junglebosstours.com/explorer/tourism-blog/vietnam-tet-2027" },
+    { date: "2027-02-06", title: "혼텀 케이블카: 뗏 2~4일차(2/7~2/9)가 가장 붐빔", note: "2026년 공식 안내 기준 9:30~11:30, 14:00~16:00에 사람이 몰림. 온라인 예매 추천 · 1m 미만 무료, 1m~1.4m 아동요금.", level: "info", source: "https://sunworld.vn/en/hon-thom/travel-news/tat-tan-tat-how-to-buy-and-ticket-prices-Hon-Thom-Tet-Nguyen-Dan-2026-16223" },
+    { date: "2027-02-07", title: "설 2일차: 로컬 가게는 아직 휴무", note: "점심·이른 저녁은 리조트, 호텔 레스토랑, 선셋타운 위주로. 공항 가는 길 식당은 영업 여부 전날 확인.", level: "warn", source: "https://junglebosstours.com/explorer/tourism-blog/vietnam-tet-2027" },
+    { date: "", title: "즈엉동 야시장: 운영 여부 확인 필요", note: "박당 야시장 임대가 2025년 말 끝나 2026-02-28까지만 연장됐고, 2026-04에 '없애진 않고 이전 검토'라는 발표가 마지막. 대안: 선셋타운 VuiFest 야시장, 그랜드월드 야시장(17~22시).", level: "warn", source: "https://tienphong.vn/chu-tich-dac-khu-phu-quoc-khong-co-chuyen-dep-bo-cho-dem-post1832167.tpo" },
+    { date: "", title: "그랩(Grab) 뗏 할증", note: "2026년 뗏에 Grab이 전국 할증을 붙였어요(금액은 앱에 표시). 2027년도 비슷할 것으로 예상 · 일부 식당도 '뗏 추가요금'을 붙일 수 있으니 메뉴판·영수증 확인.", level: "info", guess: true, source: "https://www.grab.com/vn/en/blog/driver/phuphi-tetbinhngo2026/" },
+    { date: "", title: "관광객 몰림: 인기 식당은 예약", note: "2026년 뗏에는 푸꾸옥 호텔 95% 이상이 예약될 만큼 붐볐어요. 저녁 인기 식당은 미리 예약하거나 이른 시간에.", level: "info", source: "https://e.vnexpress.net/news/travel/places/asia-s-most-beautiful-island-braces-for-deluge-of-visitors-during-tet-holiday-5009381.html" },
+    { date: "", title: "리조트 뗏 갈라디너·추가요금 여부 문의", note: "연휴 기간에 갈라디너를 의무로 붙이는 리조트가 있어요. 숙소에 미리 확인하면 좋아요.", level: "info", guess: true },
+    { date: "", title: "현금은 출발 전에 · 세뱃돈(리시) 풍습", note: "연휴엔 ATM·환전소가 쉬거나 비는 경우가 있어 2/3 전에 준비. 아이에게 빨간 봉투로 2만~10만동 새 지폐를 주는 풍습이 있어요.", level: "info", source: "https://junglebosstours.com/explorer/tourism-blog/vietnam-tet-2027" },
+  ],
+
+  /* ---------- 일정별 맛집 ----------
+     cat: "로컬" | "한식" | "해산물" | "카페" | "디저트" | "양식" (여러 개 가능)
+     kid: 아이(매운 것 X)가 먹기 좋은 메뉴 · q: 구글 지도 검색어(사진·메뉴판 사진 보기용)
+     tet: 뗏 기간 영업 정보 (없으면 "뗏 영업 미확인" 표시)
+     사진은 저작권 때문에 복사하지 않고, 구글 지도의 실제 가게 사진·메뉴 사진으로 연결합니다.
+     ♥ 찜하기는 이 기기에만 저장돼요. 확인일: 2026-12-11. */
+  food: [
+    {
+      date: "2027-02-04",
+      title: "리조트 점심 · 켐 비치",
+      note: "리조트에서 쉬는 날 점심. 숙소 안이나 차로 5~10분 거리 (추측)",
+      places: [
+        { name: "코코 비치 하우스", local: "Coco Beach House (뉴월드 리조트 안)", cat: ["로컬", "해산물"], menu: "와규 쌀국수, 분짜, 함닌 꽃게 국수, 스프링롤, 코코넛 새우 뚝배기", kid: "스프링롤 · 쌀국수(고추·라임 빼고)", info: "리조트 안 · 봉사료 5% + 세금 별도", tet: "리조트 식당이라 영업 예상", q: "Coco Beach House New World Phu Quoc Resort", source: "https://phuquoc.newworldhotels.com/en/wp-content/uploads/2025/10/CocoBeachHouse_EN_20250316.pdf" },
+        { name: "루아 그릴 & 바", local: "LUA Grill & Bar (뉴월드 리조트 안)", cat: ["양식"], menu: "그릴·파스타·바", kid: "파스타 · 구운 닭고기", info: "리조트 안 · 버기로 이동", tet: "리조트 식당이라 영업 예상", q: "LUA Grill & Bar New World Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "앤 씨푸드", local: "Ann Seafood", cat: ["해산물"], menu: "해산물 요리 · 채식 메뉴도 있음", kid: "볶음밥 · 구운 새우 (추측)", info: "켐 비치 KB-03 · 식사하면 비치베드 무료", q: "Ann Seafood Khem Beach Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "타임 비스트로", local: "Thyme Bistro", cat: ["양식"], menu: "양식 비스트로", kid: "파스타 (추측)", info: "켐 비치 R-175 · 정오부터 영업", q: "Thyme Bistro Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+      ],
+    },
+    {
+      date: "2027-02-04",
+      title: "즈엉동 저녁 · 카페",
+      note: "야시장 운영이 불확실해서, 즈엉동 식당 + 카페 조합을 같이 골라두면 좋아요",
+      places: [
+        { name: "분꾸어이 끼엔사이", local: "Bún Quậy Kiến Xây", cat: ["로컬"], famous: true, menu: "푸꾸옥 명물 분꾸어이(새우·생선 완자 국수) · 소스를 직접 만들어 먹음", kid: "국물이 순해요 · 소스에 고추 빼면 OK", info: "즈엉동 본점 · 그랜드월드에도 지점(15:15~21:30)", q: "Bun Quay Kien Xay Duong Dong Phu Quoc", source: "https://blog.premierresidencesphuquoc.com/ko/vietnamese-restaurant-in-phu-quoc/" },
+        { name: "라커이 레스토랑", local: "Ra Khơi Restaurant", cat: ["해산물", "로컬"], menu: "타이거새우 구이, 꽃게찜", kid: "새우구이 · 볶음밥", info: "즈엉동 30/4 거리 131", q: "Ra Khoi Restaurant Phu Quoc", source: "https://blog.premierresidencesphuquoc.com/ko/vietnamese-restaurant-in-phu-quoc/" },
+        { name: "크랩 하우스", local: "Crab House Phu Quoc", cat: ["해산물"], menu: "게 요리 (찜·구이·볶음)", kid: "게찜 살 발라주기 (추측)", info: "즈엉동 응우옌짜이 26", q: "Crab House Phu Quoc", source: "https://blog.premierresidencesphuquoc.com/ko/vietnamese-restaurant-in-phu-quoc/" },
+        { name: "냐쑤아 68", local: "Nhà Xưa 68", cat: ["로컬"], menu: "생선 뚝배기 조림, 라이스페이퍼 쌈", kid: "쌈 · 흰밥 + 조림 (안 매운지 확인)", info: "즈엉동 리트엉끼엣 68", q: "Nha Xua 68 Phu Quoc", source: "https://blog.premierresidencesphuquoc.com/ko/vietnamese-restaurant-in-phu-quoc/" },
+        { name: "마담킴", local: "Madam Kim (킹콩마트 옆)", cat: ["한식", "로컬"], menu: "쌀국수 10만, 분짜 10만, 반쎄오 13만, 김치찌개 18만, 제육덮밥 18만, 돈까스 19만동", kid: "돈까스 · 소고기볶음밥(13만) · 쌀국수", info: "쩐흥다오 거리 KP7 · 매일 07:00~22:00", q: "Madam Kim Phu Quoc Tran Hung Dao", source: "https://www.phuquoclove.com/post/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%EC%A7%80%EC%97%AD%EB%B3%84-6%EA%B3%B3-%EB%B6%81%EB%B6%80-%EC%A4%91%EB%B6%80-%EB%82%A8%EB%B6%80%EB%A1%9C-%EB%82%98%EB%88%A0-%EA%B0%92%EA%B9%8C%EC%A7%80-%EC%A0%81%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4" },
+        { name: "양자강", local: "마담킴 건물 안 중식당", cat: ["한식"], menu: "짜장면 14만, 삼선짬뽕 23만, 탕수육 31만동", kid: "짜장면 · 탕수육", info: "마담킴과 같은 건물", q: "Madam Kim Phu Quoc Tran Hung Dao", source: "https://www.phuquoclove.com/post/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%EC%A7%80%EC%97%AD%EB%B3%84-6%EA%B3%B3-%EB%B6%81%EB%B6%80-%EC%A4%91%EB%B6%80-%EB%82%A8%EB%B6%80%EB%A1%9C-%EB%82%98%EB%88%A0-%EA%B0%92%EA%B9%8C%EC%A7%80-%EC%A0%81%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4" },
+        { name: "큰집", local: "한식 삼겹살 (200석 이상)", cat: ["한식"], menu: "무제한 삼겹살 30만동", kid: "삼겹살 · 공기밥", info: "중부(즈엉동 쪽)", q: "큰집 Phu Quoc Korean BBQ", source: "https://www.phuquoclove.com/post/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%EC%A7%80%EC%97%AD%EB%B3%84-6%EA%B3%B3-%EB%B6%81%EB%B6%80-%EC%A4%91%EB%B6%80-%EB%82%A8%EB%B6%80%EB%A1%9C-%EB%82%98%EB%88%A0-%EA%B0%92%EA%B9%8C%EC%A7%80-%EC%A0%81%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4" },
+        { name: "킴다방", local: "마담킴 건물 2층 카페", cat: ["카페", "디저트"], menu: "커피 5만, 소금커피 7만, 망고빙수 18만동", kid: "망고빙수", info: "마담킴 건물 2층", q: "Madam Kim Phu Quoc Tran Hung Dao", source: "https://www.phuquoclove.com/post/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%EC%A7%80%EC%97%AD%EB%B3%84-6%EA%B3%B3-%EB%B6%81%EB%B6%80-%EC%A4%91%EB%B6%80-%EB%82%A8%EB%B6%80%EB%A1%9C-%EB%82%98%EB%88%A0-%EA%B0%92%EA%B9%8C%EC%A7%80-%EC%A0%81%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4" },
+        { name: "안바 카페", local: "An Ba (Anba) Cafe", cat: ["카페", "디저트"], menu: "크림커피, 코코넛커피, 바닐라 아이스크림", kid: "아이스크림 · 큰 나무 정원 + 에어컨 실내", info: "쩐흥다오 131 · 한국어 메뉴", q: "Anba Cafe Phu Quoc", source: "https://www.trvlogue.com/en/phu-quoc-central-dining" },
+        { name: "쭈온쭈온 비스트로 & 스카이바", local: "Chuồn Chuồn Bistro & Sky Bar", cat: ["카페"], famous: true, menu: "언덕 위 전망 카페·비스트로 (석양 명소)", kid: "주스 · 간단한 식사", info: "즈엉동 언덕 위", q: "Chuon Chuon Bistro Sky Bar Phu Quoc", source: "https://visitphuquoc.com.vn/en/chuon-chuon-bistro-skybar-767" },
+      ],
+    },
+    {
+      date: "2027-02-05",
+      title: "북부: 빈원더스 · 그랜드월드",
+      note: "그믐날이라 로컬 식당보다 테마파크·그랜드월드 안 식당이 안전해요",
+      places: [
+        { name: "빈원더스 안 식당", local: "Lotteria · Popeyes · Deepsea Cafeteria 등", cat: ["양식"], menu: "버거·치킨·간단한 식사", kid: "치킨 · 감자튀김 · 밥", info: "롯데리아 08:00~17:30, 대부분 10:00~18:00", tet: "파크 운영 시간 따라감 (뗏 운영 미확인)", q: "VinWonders Phu Quoc", source: "https://vinwonders.com/en/wonderpedia/news/what-to-eat-at-grand-world-phu-quoc/" },
+        { name: "포 리꾸옥스", local: "Phở Lý Quốc Sư", cat: ["로컬"], menu: "하노이식 쌀국수", kid: "쌀국수 (고추·라임 빼고)", info: "그랜드월드 상하이 거리 SA-03-18 · 08:00~23:00", q: "Pho Ly Quoc Su Grand World Phu Quoc", source: "https://vinwonders.com/en/wonderpedia/news/what-to-eat-at-grand-world-phu-quoc/" },
+        { name: "퍼땀 · 반꾸온", local: "Phở Tám – Bánh Cuốn", cat: ["로컬"], menu: "소고기 쌀국수, 반꾸온(얇은 쌀피 고기말이)", kid: "반꾸온 · 부드럽고 안 매워요", info: "그랜드월드 상하이 거리 TH1-31", q: "Pho Tam Banh Cuon Grand World Phu Quoc", source: "https://blog.premierresidencesphuquoc.com/ko/vietnamese-restaurant-in-phu-quoc/" },
+        { name: "꼼박 1983", local: "Cơm Bắc 1983", cat: ["로컬"], menu: "북부식 가정식 백반", kid: "흰밥 + 계란·고기 반찬 (추측)", info: "그랜드월드 상하이 거리 68-70 · 07:00~22:30", q: "Com Bac 1983 Grand World Phu Quoc", source: "https://vinwonders.com/en/wonderpedia/news/what-to-eat-at-grand-world-phu-quoc/" },
+        { name: "존맛탱 (JMT)", local: "한식당", cat: ["한식"], menu: "김치찌개 18만, 숙성 소갈비살 180g 40만, 분짜·짜조 각 8만동 · 반찬 6~7가지", kid: "소갈비살 · 짜조 · 공기밥", info: "그랜드월드 상하이 거리", q: "JMT Korean restaurant Grand World Phu Quoc", source: "https://www.phuquoclove.com/post/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%EC%A7%80%EC%97%AD%EB%B3%84-6%EA%B3%B3-%EB%B6%81%EB%B6%80-%EC%A4%91%EB%B6%80-%EB%82%A8%EB%B6%80%EB%A1%9C-%EB%82%98%EB%88%A0-%EA%B0%92%EA%B9%8C%EC%A7%80-%EC%A0%81%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4" },
+        { name: "김부삼 BBQ", local: "Kimbusam BBQ", cat: ["한식"], menu: "한식 BBQ · 샤브샤브 뷔페", kid: "고기 · 밥", info: "그랜드월드 인도차이나 타운 IN-08-01 · 10:00~22:00", q: "Kimbusam BBQ Grand World Phu Quoc", source: "https://vinwonders.com/en/wonderpedia/news/what-to-eat-at-grand-world-phu-quoc/" },
+        { name: "피자 빌라", local: "Pizza Villa", cat: ["양식"], menu: "이탈리안 피자", kid: "마르게리타 피자", info: "그랜드월드 인도차이나 타운 SG-06 · 10:00~22:00", q: "Pizza Villa Grand World Phu Quoc", source: "https://vinwonders.com/en/wonderpedia/news/what-to-eat-at-grand-world-phu-quoc/" },
+        { name: "구푸 젤라또", local: "GooFoo Gelato", cat: ["디저트"], menu: "젤라또", kid: "젤라또", info: "그랜드월드 SA-02-77, SA-01-25 · 08:00~22:00", q: "GooFoo Gelato Grand World Phu Quoc", source: "https://vinwonders.com/en/wonderpedia/news/what-to-eat-at-grand-world-phu-quoc/" },
+        { name: "홋카이도 치즈타르트", local: "Hokkaido Baked Cheese Tart", cat: ["디저트"], menu: "구운 치즈타르트", kid: "치즈타르트", info: "그랜드월드 IN-05-25 · 10:00~23:00", q: "Hokkaido Baked Cheese Tart Grand World Phu Quoc", source: "https://vinwonders.com/en/wonderpedia/news/what-to-eat-at-grand-world-phu-quoc/" },
+        { name: "펀 포레스트 커피", local: "Fern Forest Coffee", cat: ["카페"], menu: "커피·음료", kid: "주스·스무디", info: "그랜드월드 베니스 타운 SA-02-31 · 07:00~23:00", q: "Fern Forest Coffee Grand World Phu Quoc", source: "https://vinwonders.com/en/wonderpedia/news/what-to-eat-at-grand-world-phu-quoc/" },
+      ],
+    },
+    {
+      date: "2027-02-06",
+      title: "혼텀 · 선셋타운",
+      note: "설날 당일. 선셋타운은 관광단지라 영업하는 곳이 많을 것으로 예상 (추측)",
+      places: [
+        { name: "망고 뷔페 (혼텀섬)", local: "Mango Buffet · Sun World Hon Thom", cat: ["양식", "로컬"], menu: "케이블카+점심 뷔페 콤보 (2026 뗏: 성인 115만, 1m~1.4m 90만동)", kid: "뷔페라 골라 먹기 쉬움", info: "11:00~14:30 · 13:30 케이블카 타면 늦은 점심으로 빠듯 (추측)", tet: "2026년 뗏에도 운영", q: "Sun World Hon Thom Phu Quoc", source: "https://sunworld.vn/en/hon-thom/travel-news/tat-tan-tat-how-to-buy-and-ticket-prices-Hon-Thom-Tet-Nguyen-Dan-2026-16223" },
+        { name: "남보 키친", local: "NamBo Kitchen", cat: ["로컬"], menu: "남부식 가정식", kid: "흰밥 + 계란·고기 반찬 (추측)", info: "포지타노 거리 81 · 에어컨", q: "NamBo Kitchen Sunset Town Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "곡 비엣", local: "Góc Việt (Taste of Vietnam)", cat: ["로컬"], menu: "베트남 요리 종일 운영", kid: "가족 친화 식당으로 소개됨", info: "소렌토 거리 An Thới 201", q: "Goc Viet Sunset Town Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "포틴", local: "Phở Thìn", cat: ["로컬"], famous: true, menu: "하노이 유명 쌀국수 체인 · 75,000동부터", kid: "쌀국수 (고추 빼고)", info: "베니스 거리 40", q: "Pho Thin Sunset Town Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "선셋분식", local: "Sunset Bunsik", cat: ["한식"], menu: "떡볶이, 김밥, 라면", kid: "김밥 · 계란 (떡볶이는 매움)", info: "선셋타운 중심가 A56", q: "Sunset Bunsik Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "한국관 BBQ House for You", local: "한식 BBQ", cat: ["한식"], menu: "한식 BBQ · 한국어 가능 직원", kid: "고기 · 공기밥 · 계란찜 (추측)", info: "선셋타운 프리마베라 FB2-04", q: "BBQ House for You Sunset Town Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "수라 코리안 BBQ", local: "SURA Korean BBQ", cat: ["한식"], menu: "한식 BBQ", kid: "고기 · 공기밥", info: "베니스 거리 66 · 11:00~22:00", q: "SURA Korean BBQ Sunset Town Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "하이산 함닌", local: "Hải Sản Hàm Ninh", cat: ["해산물"], menu: "수조에서 골라 요리하는 해산물", kid: "새우구이 · 볶음밥", info: "선셋타운 Sun Grand City · 시가, 무게·조리 후 가격 꼭 확인", q: "Hai San Ham Ninh Sunset Town Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "투안끼에우 2", local: "Thuận Kiều 2", cat: ["해산물"], menu: "정찰제 해산물 · 한국어 메뉴", kid: "새우·오징어 구이 (안 매운 양념 요청)", info: "선셋타운 New Blvd", q: "Thuan Kieu 2 Sunset Town Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "VuiFest 야시장", local: "VuiFest Bazaar · 옥토퍼스 아일랜드 · Đảo Vị 등", cat: ["해산물", "로컬"], famous: true, menu: "해산물 꼬치·길거리 음식 노점이 모인 야시장", kid: "에그와플 · 구운 옥수수 (추측)", info: "선셋타운 · 즈엉동 야시장 대안", q: "VuiFest Bazaar Sunset Town Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "로드 오브 더 바오", local: "Lord of the Bao", cat: ["로컬", "디저트"], menu: "바오(찐빵)·딤섬", kid: "고기 바오 · 딤섬", info: "포지타노 거리 69 · VuiFest P24", q: "Lord of the Bao Sunset Town Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "메디테란", local: "MEDITERRAN", cat: ["양식"], menu: "그리스·이탈리안 · 세금·봉사료 포함", kid: "피자 · 파스타", info: "선셋타운", q: "Mediterran Sunset Town Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "H 코너", local: "H Corner · VuiFest", cat: ["디저트"], menu: "에그와플, 젤라또", kid: "에그와플 · 젤라또", info: "VuiFest 야시장 안", q: "H Corner VuiFest Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "카페 루남 선셋타운", local: "Cafe RuNam", cat: ["카페", "디저트"], menu: "에그커피 · 종일 식사", kid: "망고 스무디 · 케이크 (추측)", info: "해변 앞 육각형 건물", q: "RuNam Sunset Town Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "베니스 카페 & 이터리", local: "Venice Cafe & Eatery", cat: ["카페"], menu: "커피 · 조식 뷔페", kid: "빵 · 과일", info: "베니스 거리 15-17 · 06:30~22:00", q: "Venice Cafe Eatery Sunset Town Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+      ],
+    },
+    {
+      date: "2027-02-07",
+      title: "체크아웃 · 공항 가는 길",
+      note: "설 2일차라 로컬 가게는 쉬는 곳이 많아요. 호텔 레스토랑이나 선셋타운(위 2/6 목록)도 대안",
+      places: [
+        { name: "템푸스 푸짓 (JW 메리어트)", local: "Tempus Fugit · JW Marriott", cat: ["양식", "로컬"], famous: true, menu: "올데이 다이닝 · 뉴월드 옆 켐 비치", kid: "키즈 메뉴 있을 가능성 높음 (추측)", info: "브레이크 10:30~12:00, 15:00~18:00", tet: "호텔 레스토랑이라 영업 예상", q: "Tempus Fugit JW Marriott Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "냐항 까방", local: "Nhà hàng Cá Vàng", cat: ["로컬", "해산물"], menu: "베트남 요리", kid: "볶음밥 (추측)", info: "켐 비치 R163 · 22시까지", q: "Ca Vang Restaurant Khem Beach Phu Quoc", source: "https://myphuquoc.net/%ED%91%B8%EA%BE%B8%EC%98%A5-%EB%A7%9B%EC%A7%91-%ED%95%9C%EA%B5%AD%EA%B4%80/" },
+        { name: "메오 키친", local: "MEO Kitchen", cat: ["로컬"], menu: "패밀리 세트 58만동, 반쎄오, 소고기 쌀국수, 반미 짜오", kid: "쌀국수 · 반쎄오 · 넓고 에어컨", info: "즈엉또 쩐흥다오 126 · 공항 가까움 · 한국어 메뉴", q: "MEO Kitchen Phu Quoc", source: "https://www.trvlogue.com/en/phu-quoc-central-dining" },
+        { name: "엠어이 반미", local: "Em Ơi", cat: ["로컬", "카페"], menu: "소고기 치즈 반미, 코코넛 스무디", kid: "반미 (고추·소스 빼고)", info: "쩐흥다오 116 · 2층 좌석", q: "Em Oi banh mi Phu Quoc Tran Hung Dao", source: "https://www.trvlogue.com/en/phu-quoc-central-dining" },
+        { name: "망고 언니", local: "Mango Unnie", cat: ["디저트"], menu: "망고 2kg 8만동 · 즉석에서 깎아 포장", kid: "망고", info: "즈엉또 쩐흥다오 114 · 간판이 잘 안 보임", q: "Mango Unnie Phu Quoc", source: "https://www.trvlogue.com/en/phu-quoc-central-dining" },
       ],
     },
   ],
