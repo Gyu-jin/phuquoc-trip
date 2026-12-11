@@ -516,3 +516,27 @@ h3 .src { margin-left: auto; }
   background: var(--line); color: #b9c8d6; font-size: 18px; line-height: 38px; padding: 0;
 }
 .fav.on { background: var(--coral-soft); color: var(--coral); }
+
+/* ---------- 맛집 페이지 · 사진 ---------- */
+.page-link {
+  display: flex; align-items: center; gap: 12px; margin-top: 22px;
+  background: linear-gradient(135deg, var(--sun-soft), var(--coral-soft));
+  border-radius: var(--radius); padding: 16px 18px; text-decoration: none; color: var(--text);
+  box-shadow: var(--shadow);
+}
+.page-link > span:first-child { font-size: 28px; }
+.page-link > span:nth-child(2) { flex: 1; min-width: 0; }
+.page-link b { display: block; font-size: 16px; }
+.page-link small { color: var(--muted); font-size: 13px; }
+.page-link > span:last-child { font-size: 24px; color: var(--coral); font-weight: 800; }
+.tabs a.tab-page { background: var(--coral-soft); color: var(--coral); }
+.sub-head { padding: calc(22px + env(safe-area-inset-top)) 20px 18px; background: linear-gradient(135deg, #fff4d1, #ffecec); border-radius: 0 0 28px 28px; }
+.sub-head .back { color: var(--brand-deep); font-weight: 700; text-decoration: none; font-size: 14px; }
+.sub-head h1 { font-size: 26px; font-weight: 800; letter-spacing: -.03em; margin: 8px 0 2px; }
+.sub-head p { color: var(--muted); font-size: 14px; }
+.place-photos { display: flex; gap: 6px; overflow-x: auto; margin: 8px 0 2px; scrollbar-width: none; }
+.place-photos::-webkit-scrollbar { display: none; }
+.place-photos a { flex: 0 0 auto; }
+.place-photos img { display: block; width: 128px; height: 96px; object-fit: cover; border-radius: 12px; background: var(--line); }
+.place-credit { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.place-credit a { color: var(--muted); }
