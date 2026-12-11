@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#1e88d8">
+  <title>맛집 · 뗏 안내</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍜</text></svg>">
+  <script>
+    var V = Date.now();
+    document.write('<link rel="stylesheet" href="style.css?v=' + V + '">');
+  </script>
+</head>
+<body class="subpage">
+  <header class="sub-head">
+    <a class="back" href="./">‹ 여행 일정으로</a>
+    <h1>맛집 · 뗏 안내</h1>
+    <p>푸꾸옥 2/4~2/7 일정별 추천 · 베트남 설 연휴 정보</p>
+  </header>
+
+  <nav class="tabs" aria-label="바로가기">
+    <a href="#food">🍽️ 맛집</a>
+    <a href="#tet">🧧 뗏(설) 안내</a>
+    <a href="./">🗓️ 일정으로</a>
+  </nav>
+
+  <main>
+    <section id="food">
+      <div class="sec-head"><h2>일정별 맛집</h2><button type="button" class="text-btn" id="food-fav-only">♥ 찜한 곳만</button></div>
+      <p class="sec-note">♥를 눌러 갈 곳을 골라두세요 (이 기기에만 저장) · 사진은 옆으로 넘겨보고, 📷 링크에서 메뉴판 사진까지 볼 수 있어요</p>
+      <div class="day-chips" id="food-days"></div>
+      <div class="food-cats" id="food-cats"></div>
+      <div id="food-list"></div>
+    </section>
+
+    <section id="tet">
+      <h2>뗏(베트남 설) 안내</h2>
+      <p class="sec-note" id="tet-note"></p>
+      <div id="tet-list"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="muted">추천·영업 정보는 2026-12 기준 · 뗏 기간 영업은 출발 전과 전날 다시 확인하세요</p>
+    <p class="muted">가게 사진은 원본 사이트(마이푸꾸옥, Google 지도)에서 불러오며 저작권은 각 출처에 있어요</p>
+  </footer>
+
+  <script>
+    document.write('<script src="data/trip.js?v=' + V + '"><\/script>');
+    document.write('<script src="food.js?v=' + V + '"><\/script>');
+  </script>
+</body>
+</html>
