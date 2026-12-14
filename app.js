@@ -78,6 +78,7 @@
     if (f.from.terminal) facts.push("출발 " + f.from.terminal);
     if (f.to.terminal) facts.push("도착 " + f.to.terminal);
     if (f.baggage) facts.push(f.baggage);
+    if (f.seats) facts.push(f.seats);
     if (f.pnr) facts.push("항공사 예약번호 " + f.pnr);
     return '<article class="card flight' + (fi % 2 ? " back" : "") + '">' +
       '<div class="flight-head"><span class="pill">' + esc(f.label) + "</span>" +
