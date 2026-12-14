@@ -31,6 +31,7 @@ window.TRIP = {
       to:   { code: "PQC", city: "푸꾸옥", terminal: "", date: "2027-02-03", time: "22:15" },
       duration: "6시간 15분",
       baggage: "위탁수하물 15kg",
+      seats: "좌석 6A~6E (나란히 5석, 사전좌석 지정)",
       note: "출발 3시간 전(15:00)까지 공항 도착",
     },
     {
@@ -42,6 +43,7 @@ window.TRIP = {
       to:   { code: "ICN", city: "인천", terminal: "제1터미널", date: "2027-02-08", time: "04:55" },
       duration: "5시간 15분",
       baggage: "위탁수하물 1개",
+      seats: "좌석 31A·31B·31C·31H·31J (유료 3석 + 무료 2석)",
       note: "출발 3시간 전(18:40)까지 공항 도착",
     },
   ],
@@ -153,6 +155,8 @@ window.TRIP = {
      ※ 아래 마감일은 Claude가 임의로 정한 추정치입니다. 실제 계획에 맞게 고치세요. */
   bookings: [
     { name: "항공권 (왕복)", status: "결제완료", deadline: "", note: "제주항공 · 썬 푸꾸옥 항공" },
+    { name: "좌석 지정 (왕복)", status: "결제완료", deadline: "", note: "가는 편 6A~6E · 오는 편 31A·31B·31C·31H·31J" },
+    { name: "제주항공 사전 기내식", status: "미예약", deadline: "2027-01-31", note: "가는 편 7C2315 · 출발 72시간 전(1/31 18:00)까지 홈페이지·앱에서 신청, 일부 메뉴는 24시간 전까지" },
     { name: "숙소", status: "결제완료", deadline: "", note: "뉴월드 푸꾸옥 리조트 · 2/3 ~ 2/7, 4박" },
     { name: "공항 픽업", status: "미예약", deadline: "2027-01-20", note: "2/3 밤 22:15 도착 · 5인 + 짐" },
     { name: "빈펄 사파리 입장권", status: "미예약", deadline: "2027-01-20", note: "2/5(금) 오전 · 5인 (설아는 키 기준 확인)" },
@@ -169,6 +173,8 @@ window.TRIP = {
   costs: [
     { category: "항공", name: "가는 편 · 제주항공 (5인)", amount: 897000, paid: true },
     { category: "항공", name: "오는 편 · 썬 푸꾸옥 항공 (5인)", amount: 2032100, paid: true },
+    { category: "항공", name: "가는 편 좌석 지정 · 제주항공 (5석)", amount: 75000, paid: true },
+    { category: "항공", name: "오는 편 좌석 지정 · 썬 푸꾸옥 항공 (유료 3석)", amount: 45000, paid: true },
     { category: "숙소", name: "뉴월드 푸꾸옥 리조트 4박 (트립온)", amount: 4805603, paid: true },
   ],
 
